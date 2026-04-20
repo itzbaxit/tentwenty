@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Work Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  --font-display: "Work Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  overflow-x: hidden;
+}
+
+body {
+  overflow-x: hidden;
+  font-family: var(--font-sans);
+}
+
+@keyframes hero-reveal-from-center {
+  from {
+    clip-path: inset(49.5% 0 49.5% 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+.hero-image-reveal {
+  animation: hero-reveal-from-center var(--hero-reveal-duration, 1.2s)
+    cubic-bezier(0.28, 0.12, 0.12, 1) forwards;
+  will-change: clip-path;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-image-reveal {
+    animation: none;
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes hero-next-border-loop {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.hero-next-border-stroke {
+  animation: hero-next-border-loop var(--hero-next-border-ms, 8s) linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-next-border-stroke {
+    animation: none;
+    stroke-dashoffset: 72;
+  }
+}
+
+@keyframes fade-in {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 1500ms cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+@keyframes slide-up-fade {
+  0% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  40% {
+    opacity: 0;
+    transform: translateY(-25px);
+  }
+  40.01% {
+    opacity: 0;
+    transform: translateY(60px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slide-up-fade {
+  animation: slide-up-fade 1500ms cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
